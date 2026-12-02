@@ -30,6 +30,9 @@ CEILING_Y = 0
 
 GAP_MARGIN = 60          # min distance between a gap and the ceiling/ground
 
+JACKPOT_INTERVAL = 10    # a jackpot triggers each time the score reaches a multiple of this
+JACKPOT_BONUS = 5        # extra points awarded by a jackpot
+JACKPOT_SYMBOLS = ["7", "BAR", "CHERRY", "BELL", "STAR"]
 PUNS = [
     "You really rolled the dice on that one!",
     "Looks like Lady Luck flew the coop!",
@@ -164,3 +167,22 @@ def random_pun() -> str:
 
 def update_high_score(current: int, final: int) -> int:
     return max(current, final)
+
+
+def jackpot_milestone(score: int) -> int:
+    """Highest jackpot threshold (multiple of JACKPOT_INTERVAL) at or below score."""
+    return (score // JACKPOT_INTERVAL) * JACKPOT_INTERVAL
+
+
+def jackpot_due(score: int, last_milestone: int) -> bool:
+    """True when score has reached a jackpot threshold not yet awarded."""
+    return jackpot_milestone(score) > last_milestone
+
+
+def award_jackpot(state: GameState) -> GameState:
+    return replace(state, score=state.score + JACKPOT_BONUS)
+
+
+def spin_result(rng=None) -> List[str]:
+    rng = rng or random
+    return [rng.choice(JACKPOT_SYMBOLS) for _ in range(3)]

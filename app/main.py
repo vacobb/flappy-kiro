@@ -9,9 +9,15 @@ from game_logic import (
     BIRD_RADIUS,
     GROUND_Y,
     SCREEN_HEIGHT,
+    JACKPOT_BONUS,
+    JACKPOT_SYMBOLS,
     SCREEN_WIDTH,
     WALL_WIDTH,
+    award_jackpot,
     flap,
+    jackpot_due,
+    jackpot_milestone,
+    spin_result,
     new_game,
     random_pun,
     step,
@@ -119,7 +125,13 @@ game = {
     "high_score": load_high_score(),
     "last_time": None,
     "accumulator": 0.0,
+    "last_milestone": 0,
+    "jackpot": None,  # {"start": ms, "result": [3 symbols]} while the slot machine runs
 }
+SPIN_BASE_MS = 1000      # first reel stops after this long
+SPIN_STAGGER_MS = 450    # each later reel stops this much later
+SPIN_HOLD_MS = 900       # show the final result before resuming
+SYMBOL_SWAP_MS = 70      # how fast a spinning reel changes symbol
 
 
 def on_action(event=None):
@@ -130,6 +142,8 @@ def on_action(event=None):
     else:
         game["state"] = new_game()
         game["pun"] = ""
+        game["last_milestone"] = 0
+        game["jackpot"] = None
         game["screen"] = "playing"
 
 
@@ -159,12 +173,25 @@ def update(timestamp):
         return
     if last is None:
         return
+    jp = game["jackpot"]
+    if jp is not None:
+        # Game is paused while the slot machine runs.
+        game["accumulator"] = 0.0
+        if timestamp - jp["start"] >= SPIN_BASE_MS + 2 * SPIN_STAGGER_MS + SPIN_HOLD_MS:
+            game["jackpot"] = None
+        return
     game["accumulator"] += min(timestamp - last, FRAME_MS * MAX_STEPS_PER_FRAME)
     while game["accumulator"] >= FRAME_MS:
         game["accumulator"] -= FRAME_MS
         game["state"] = step(game["state"])
         if not game["state"].running:
             end_run()
+            break
+        if jackpot_due(game["state"].score, game["last_milestone"]):
+            game["state"] = award_jackpot(game["state"])
+            game["last_milestone"] = jackpot_milestone(game["state"].score)
+            game["jackpot"] = {"start": timestamp, "result": spin_result()}
+            game["accumulator"] = 0.0
             break
 
 
@@ -435,12 +462,66 @@ def draw_game_over(c, score, pun):
     c.fillText("Press space or click to play again", cx, 460)
 
 
+def _draw_symbol(c, name, cx, cy):
+    colors = {"7": "#ff3b3b", "BAR": "#ffffff", "CHERRY": "#ff4fd8",
+              "BELL": "#ffd23f", "STAR": "#27e0ff"}
+    c.fillStyle = colors.get(name, "#ffffff")
+    c.textAlign = "center"
+    c.textBaseline = "middle"
+    c.font = "bold 30px sans-serif"
+    c.fillText(name, cx, cy)
+
+
+def draw_jackpot(c, jp, now):
+    elapsed = now - jp["start"]
+    c.fillStyle = "rgba(0, 0, 0, 0.65)"
+    c.fillRect(0, 0, SCREEN_WIDTH, GROUND_Y)
+    cx = SCREEN_WIDTH / 2
+    # machine body
+    c.fillStyle = "#1a1040"
+    c.fillRect(cx - 190, 170, 380, 230)
+    c.lineWidth = 6
+    c.strokeStyle = "#ff4fd8"
+    c.strokeRect(cx - 190, 170, 380, 230)
+    c.textAlign = "center"
+    c.textBaseline = "middle"
+    c.fillStyle = "#ffd23f" if int(now / 200) % 2 == 0 else "#fff3a0"
+    c.font = "bold 36px sans-serif"
+    c.fillText("JACKPOT!", cx, 210)
+    stopped = 0
+    for i in range(3):
+        rx = cx - 105 + i * 105
+        c.fillStyle = "#ffffff"
+        c.fillRect(rx - 45, 255, 90, 70)
+        stop_at = SPIN_BASE_MS + i * SPIN_STAGGER_MS
+        if elapsed >= stop_at:
+            stopped += 1
+            sym = jp["result"][i]
+        else:
+            sym = JACKPOT_SYMBOLS[int(now / SYMBOL_SWAP_MS + i) % len(JACKPOT_SYMBOLS)]
+        c.save()
+        c.beginPath()
+        c.rect(rx - 45, 255, 90, 70)
+        c.clip()
+        _draw_symbol(c, sym, rx, 290)
+        c.restore()
+    c.font = "bold 24px sans-serif"
+    if stopped == 3:
+        c.fillStyle = "#6bff6b"
+        c.fillText(f"+{JACKPOT_BONUS} bonus points!", cx, 365)
+    else:
+        c.fillStyle = "#ffffff"
+        c.fillText("Spinning...", cx, 365)
+
+
 def draw(c):
     state = game["state"]
     draw_backdrop(c)  # first, so everything else draws on top
     draw_wall_pairs(c, state.walls)
     draw_ghosty(c, state.bird)
     draw_hud(c, state.score, game["high_score"])
+    if game["jackpot"] is not None:
+        draw_jackpot(c, game["jackpot"], js.performance.now())
     if game["screen"] == "game_over":
         draw_game_over(c, state.score, game["pun"])
 
