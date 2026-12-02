@@ -6,6 +6,7 @@ import js
 from pyodide.ffi import create_proxy
 
 from game_logic import (
+    Bird,
     BIRD_RADIUS,
     GROUND_Y,
     SCREEN_HEIGHT,
@@ -120,7 +121,7 @@ def save_high_score(value):
 
 game = {
     "state": new_game(),
-    "screen": "playing",  # "playing" | "game_over"
+    "screen": "ready",  # "ready" | "playing" | "game_over"
     "pun": "",
     "high_score": load_high_score(),
     "last_time": None,
@@ -135,8 +136,12 @@ SYMBOL_SWAP_MS = 70      # how fast a spinning reel changes symbol
 
 
 def on_action(event=None):
-    """Space or click: flap while playing, restart on the game over screen."""
-    if game["screen"] == "playing":
+    """Space or click: start from the ready screen, flap while playing, restart on game over."""
+    if game["screen"] == "ready":
+        game["screen"] = "playing"
+        game["state"] = flap(game["state"])
+        play_sound(jump_sound)
+    elif game["screen"] == "playing":
         game["state"] = flap(game["state"])
         play_sound(jump_sound)
     else:
@@ -514,9 +519,34 @@ def draw_jackpot(c, jp, now):
         c.fillText("Spinning...", cx, 365)
 
 
+def draw_ready(c, now):
+    c.fillStyle = "rgba(0, 0, 0, 0.45)"
+    c.fillRect(0, 0, SCREEN_WIDTH, GROUND_Y)
+    cx = SCREEN_WIDTH / 2
+    c.textAlign = "center"
+    c.textBaseline = "middle"
+    c.fillStyle = "#ffd23f"
+    c.font = "bold 52px sans-serif"
+    c.fillText("Flappy Kiro", cx, 330)
+    c.fillStyle = "#ffffff"
+    c.font = "bold 24px sans-serif"
+    c.fillText("Get Ready!", cx, 380)
+    if int(now / 500) % 2 == 0:
+        c.fillStyle = "#27e0ff"
+        c.font = "bold 20px sans-serif"
+        c.fillText("Press space or click to start", cx, 430)
+
+
 def draw(c):
     state = game["state"]
     draw_backdrop(c)  # first, so everything else draws on top
+    if game["screen"] == "ready":
+        now = js.performance.now()
+        bob = state.bird.y - 100 + 8 * math.sin(now / 250.0)
+        draw_ghosty(c, Bird(x=SCREEN_WIDTH / 2, y=bob, velocity_y=0.0))
+        draw_hud(c, state.score, game["high_score"])
+        draw_ready(c, now)
+        return
     draw_wall_pairs(c, state.walls)
     draw_ghosty(c, state.bird)
     draw_hud(c, state.score, game["high_score"])
