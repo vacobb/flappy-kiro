@@ -9,10 +9,12 @@
 - In the workshop environment, port 8080 runs the Kiro IDE itself. Never stop, kill or reuse a process on port 8080.
 
 ## Tech stack
-- Plain HTML, CSS and JavaScript (ES modules) using the Canvas 2D API.
-- No runtime libraries, frameworks or build tools. Do not add npm packages to game code.
-- Dev-only exception: tests use Node's built-in test runner and `fast-check`. These must never be imported from `app/`.
+- Python that runs in the browser with PyScript, loaded from the official PyScript CDN.
+- Draw the game on an HTML canvas from Python. `app/index.html` loads `app/main.py`.
+- No other runtime libraries and no build tools. Do not add packages to game code.
+- Keep the game logic (physics, collisions, score) free of browser imports such as `js` and `pyscript`, so tests can run with plain Python.
+- Dev-only exception: tests use `pytest` and `hypothesis`. These must never be imported from `app/`.
 
 ## Commands
-- Run tests: `npm test`
-- Play: run `npx --yes http-server -p 8081 -c-1` from the project root.
+- Run tests: `python3 -m pytest tests`
+- Play: run `python3 -m http.server 8081` from the project root.
