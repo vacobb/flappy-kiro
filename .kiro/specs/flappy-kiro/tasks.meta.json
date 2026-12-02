@@ -1,0 +1,328 @@
+{
+  "pbtResults": {
+    "1.3 Write property test for gravity": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237731112
+    },
+    "1.4 Write property test for wall scrolling and spawning": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237744063
+    },
+    "1.2 Write property test for flap": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237751025
+    },
+    "1.7 Write property test for gap size": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237816331
+    },
+    "1.6 Write property test for scroll speed": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237816903
+    },
+    "1.8 Write property test for new game": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237819724
+    },
+    "1.10 Write property test for high score": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237824389
+    },
+    "1.9 Write property test for collisions": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237827908
+    },
+    "1.11 Write property test for puns": {
+      "status": "passed",
+      "lastRunTimestamp": 1796237873871
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `app/game_logic.py`": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237602082
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237644407
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237686021
+      }
+    ],
+    "1.2 Write property test for flap": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237606033
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237696623
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237762322
+      }
+    ],
+    "1.3 Write property test for gravity": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237608127
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237698702
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237765716
+      }
+    ],
+    "1.4 Write property test for wall scrolling and spawning": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237610432
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237701300
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237768071
+      }
+    ],
+    "1.5 Write property test for scoring": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237612523
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237703367
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237770418
+      }
+    ],
+    "1.6 Write property test for scroll speed": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237614604
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237782848
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237836733
+      }
+    ],
+    "1.7 Write property test for gap size": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237617682
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237785195
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237839081
+      }
+    ],
+    "1.8 Write property test for new game": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237621024
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237788007
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237841420
+      }
+    ],
+    "1.9 Write property test for collisions": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237623097
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237790153
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237843749
+      }
+    ],
+    "1.10 Write property test for high score": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237625202
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237792236
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237846203
+      }
+    ],
+    "1.11 Write property test for puns": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237627296
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237850934
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237881115
+      }
+    ],
+    "1.12 Write unit tests for edge cases": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237629385
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237853049
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237883463
+      }
+    ],
+    "2.1 Create `app/index.html`": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237631478
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237646497
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237688365
+      }
+    ],
+    "2.2 Create `app/main.py` with the game loop and gameplay drawing": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237633557
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237694539
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237772737
+      }
+    ],
+    "2.3 Add the Las Vegas backdrop to `app/main.py`": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237635640
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237889889
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237929380
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237637732
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237936972
+      },
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237953001
+      }
+    ],
+    "1. Implement the pure game logic module": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237885547
+      }
+    ],
+    "2. Build the browser layer": [
+      {
+        "executionId": "e70124d8-e9d3-4f06-80d3-74aea6643632",
+        "chatSessionId": "sess_83d60640-fe44-4cd0-a0ed-c102c20080d8",
+        "timestamp": 1796237931456
+      }
+    ]
+  }
+}
